@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="lua.ico" type="image/x-icon">
+    <link rel="stylesheet" href="styles.css">
+    <title>Animação de Toggle</title>
+</head>
+<body>
+    <div class="background-container">
+        <!--DIA-->
+        <div class="background-light">
+            <div class="sun"></div>
+            <div class="day-elements"></div>     
+    </div>
+    
+        <!--NOITE-->
+    <div class="background-dark">
+        <div class="moon"></div>
+        <div class="night-elements"></div>
+    </div>
+
+        <!--BOTÃO TOGGLE-->
+        <div class="toggle-container dark">
+            <div class="toggle">
+                <div class="emoji emoji-moon">🌙</div>
+                <div class="emoji emoji-sun">☀️</div>
+            </div>
+
+        </div>
+    
+
+        <!--AUDIO DE GALO E GRILO-->
+    <audio id="galo_curto" src="midia/galo_curto.mp3"></audio>
+    <audio id="grilo_curto" src="midia/grilo_curto.mp3"></audio>
+
+    <!--link com o javascript-->
+    <script src="script.js"></script>
+</body>
+</html>

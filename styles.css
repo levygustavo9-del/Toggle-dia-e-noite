@@ -1,0 +1,237 @@
+body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    min-height: 100vh;
+}
+
+
+.background-container{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dark .background-light{
+    opacity: 1;
+}
+
+.dark .background-dark{
+    opacity: 1;
+}
+
+.background-light,
+.background-dark{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transition: opacity 0.8s ease;
+
+}
+
+.background-light{
+    background: linear-gradient(135deg, #d9f0ff, #aee2ff);
+
+}
+
+.background-dark{
+    background: linear-gradient(135deg, #2b2b2b, #6b48ff);
+    display: none;
+
+}
+
+.toggle-container {
+    position: relative;
+    width: 80px; 
+    height: 40px;
+    background: linear-gradient(90deg, #b5dbf8, #8cccf5);
+    box-shadow: inset 0 4px 12px rgb(0, 0, 0, 0.15) ;
+    border-radius: 20px;
+    cursor: pointer;
+
+}
+
+.toggle-container.dark{
+    background: linear-gradient(90deg, #1d2332, #222);
+    box-shadow: inner 0 0 20px rgba(0, 0, 0, 0.1);
+
+
+}
+.toggle {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(145deg, #ffffff, #f0f0f0);
+    border-radius: 50%;
+    top: 2px;
+    left: 2px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2) ;
+    transition:  left 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55),
+         background 0.8s ease, 
+         box-shadow 0.8s ease;
+
+}
+
+.toggle-container.dark .toggle{
+    left: 42px;
+    background: linear-gradient(45deg, #ffd700, #ffaa00);
+    box-shadow: 0 0 15px rgb(255, 215, 0 0.9), 0 0 25px rgb(107, 72, 255, 0.7)
+
+}
+
+.emoji {
+    position: absolute;
+    top: -50px;
+    left: 50%; 
+    font-size: 30px;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.8));
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.toggle-container.dark .emoji-sun {
+    opacity: 0;
+    transform:  translateX(-50%) translateY(-20px);
+}
+.toggle-container:not(.dark) .emoji-moon {
+    opacity: 0;
+     transform:  translateX(-50%) translateY(-10px);
+}
+
+.toggle-container.dark .emoji-moon {
+    opacity: 1;
+     transform:  translateX(-50%) translateY(0) rotate(360deg);
+}
+
+.toggle-container:not(.dark) .emoji-sun {
+    opacity: 1;
+
+}
+
+@keyframes spin{
+    0% { transform: translate(-50%, -50%) rotate(0deg);}
+    100% { transform: translate(-50%, -50%) rotate(360);}
+}
+.sun {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%,
+    #fff176 0%,
+    #ffd700 40%,
+    #ffa500 80%);
+    box-shadow: 
+        0 0 40px 15px rgba(255, 223, 0, 0.9),
+        0 0 80px 10px rgba(255, 165, 0, 0.6);
+    animation: sunpulse 3s ease-in-out infinite;
+    
+}
+
+@keyframes sunpulse {
+    0%, 100%{
+        transform: scale(1);
+        box-shadow: 0 0 40px 15px rgba(225, 223, 0, 0.9),
+                    0 0 80px 80px rgba(225, 165, 0, 0.6);
+    
+    }
+    50% {
+        transform: scale(1.08);
+        box-shadow: 0 0 60px 25px rgba(255, 255, 0, 1),
+                    0 0 12px 35px rgba(255, 165, 0, 0.8)
+    
+    
+    }
+}
+.sun::before,
+.sun::after{
+    display: none;
+}
+
+/* 🌙LUA COM GLOW */
+
+.moon {
+    width: 70px;
+    height: 70px;
+    background: radial-gradient( circle, #f0f8ff, #c0c0c0);
+    border-radius: 50%;
+    position: absolute;
+    top: 50px;
+    left: 80px;
+    box-shadow: 0 0 25px #b0e0e6, 0 0 50px #e0ffff;
+    animation: moonpulse 2.5s ease-in-out infinite;
+}
+
+@keyframes moonpulse {
+    0%, 100% {    
+    transform: scale(1);
+    box-shadow: 0 0 25px #b0e0e6, 0 0 50px #e0ffff;
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 35px #b0e0e6, 0 0 70px #e0ffff;
+    }
+
+}
+/* ☁️ NUVENS*/
+
+.cloud {
+    width: 120px;
+    height: 60px;
+    background: #fff;
+    border-radius: 50%;
+    position: absolute;
+    opacity: 0.8;
+    animation: floatClouds linear infinite;
+}
+.cloud::before,
+.cloud::after{
+    content: '';
+    position: absolute;
+    background:  #fff;
+    border-radius: 50%;
+}
+
+.cloud::before{
+    width:  100px;
+    height: 100px;
+    top: -30px;
+    left: -30px;
+}
+
+.cloud::after{
+    width: 80px;
+    height: 80px;
+    top: -20px;
+    left: 60px;
+}
+
+@keyframes floatClouds {
+    0% {left: -200px; }
+    100% {left: 100%}
+}
+
+/* 🌟ESTRELAS */
+
+.star {
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.2; transform: scale(0.8);}
+    100% {opacity: 1; transform: scale(1.2);}
+
+}
